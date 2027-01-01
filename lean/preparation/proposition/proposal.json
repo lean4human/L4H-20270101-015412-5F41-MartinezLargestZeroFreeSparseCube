@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Cubes using at most three distinct digits, not ending in 0.",
+      "id": "selection",
+      "lean_fragment": "(cubeDigits x).card ≤ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture: a(26) = 3163316636166336 is the largest term with nonzero digits (See comments of A030294 and the data of A155146, where a(26) = A155146(47)^3).",
+      "id": "bound",
+      "lean_fragment": "∀ x : ℕ, martinezCube x → 0 ∉ cubeDigits x → x ^ 3 ≤ 3163316636166336",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(26) = 3163316636166336",
+      "id": "attainment",
+      "lean_fragment": "martinezCube 146796 ∧ 0 ∉ cubeDigits 146796 ∧ 146796 ^ 3 = 3163316636166336",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+  "reading": {
+    "en": {
+      "contribution": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+      "credit": "Gonzalo Martínez states the maximum conjecture. Hugo Pfoertner highlighted the same exceptional root in A030294. The public Lean formalization and later suffix and separation reductions leave the universal bound open.",
+      "motivation": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+      "statement": "Select a cube $c=x^3$ of a positive integer $x$ if its usual decimal expansion contains at most three distinct digits and its last digit is nonzero. Zeros elsewhere are allowed.\n\nNow keep only the selected cubes with no zero in any position. Is $146796^3=3163316636166336$ the largest of these cubes? The claim includes that this cube qualifies and that every such cube $c$ satisfies $c\\le3163316636166336$.",
+      "title": "Largest cube with at most three distinct nonzero decimal digits"
+    },
+    "zh": {
+      "contribution": "确定准确最大值，核验原文所给立方数并覆盖所有正整数根。",
+      "credit": "原始数列与猜想归于 Gonzalo Martínez。原表及后续计算保留各自署名。",
+      "motivation": "确定准确最大值，核验原文所给立方数并覆盖所有正整数根。",
+      "statement": "设 $x$ 为正整数。若立方数 $c=x^3$ 的通常十进制表示至多用到三种不同的数字，且末位非零，就选取 $c$。其他位置允许出现零。\n\n现在只保留每一位都非零的入选立方数。$146796^3=3163316636166336$ 是否为其中的最大值？猜想断言这个立方数符合条件，而且每个符合条件的立方数 $c$ 都满足 $c\\le3163316636166336$。",
+      "title": "至多三种非零十进制数字的最大立方数"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-015412-5F41-MartinezLargestZeroFreeSparseCube",
+  "review_scope": {
+    "boundary_cases": "The root must be positive. The construction includes exponent zero. The two finite ranges include their respective upper endpoints.",
+    "correspondence": {
+      "conclusion": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+      "correspondence": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+      "definitions": "The digit list is converted to a finite set. Remainder modulo ten tests the last digit.",
+      "hypotheses": "Take positive roots and keep at most three distinct decimal digits. The maximum question additionally excludes zero throughout.",
+      "reviewer": "site-review-SfUE0YpKdEK6SrCWHJVeYLGHXGE2Y4CQamY8eqgCxUM",
+      "scope": "Only the exact ranges and conditions visibly stated in the closed Lean proposition are included.",
+      "source_statement": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root."
+    },
+    "dependencies": "Ordinary decimal digits, central selection by a digit count and monotonicity of cubing give the comparison.",
+    "domains": "The roots, exponents, values and bounds are natural numbers.",
+    "nonvacuity": "The displayed cube qualifies, as do the one-digit cubes and the explicit family.",
+    "preparer": "site-publication-cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+    "reviewer": "site-review-SfUE0YpKdEK6SrCWHJVeYLGHXGE2Y4CQamY8eqgCxUM",
+    "source_sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
+    "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gonzalo Martínez"
+    ],
+    "locator": "Gonzalo Martínez, OEIS A385175, revision twenty two, lines five through seven, selection rule and conjectured maximum among terms containing no zero on line seven.",
+    "path": "README.md",
+    "prior_credit": "Gonzalo Martínez states the maximum conjecture. Hugo Pfoertner highlighted the same exceptional root in A030294. The public Lean formalization and later suffix and separation reductions leave the universal bound open.",
+    "revision": "cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+    "sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f"
+  },
+  "source_digest": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
+  "sources": {
+    "README.md": {
+      "sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef cubeDigits (x : ℕ) : Finset ℕ :=\n  (Nat.digits 10 (x ^ 3)).toFinset\n\ndef martinezCube (x : ℕ) : Prop :=\n  0 < x ∧ (x ^ 3) % 10 ≠ 0 ∧ (cubeDigits x).card ≤ 3\n\ndef wishpool_target_prop : Prop :=\n  martinezCube 146796 ∧ 0 ∉ cubeDigits 146796 ∧ 146796 ^ 3 = 3163316636166336 ∧\n    ∀ x : ℕ, martinezCube x → 0 ∉ cubeDigits x → x ^ 3 ≤ 3163316636166336\n",
+    "state": "preparing",
+    "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b"
+  },
+  "target_id": "proposition"
+}

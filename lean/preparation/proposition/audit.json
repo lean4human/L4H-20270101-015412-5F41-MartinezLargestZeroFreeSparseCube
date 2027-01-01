@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Cube eight qualifies. Cube one thousand fails because it ends in zero. Internal zeroes can remain.",
+      "clause": "selection",
+      "conclusion": "The definition accepts a cube exactly under the digit-count and units-position conditions on line five.",
+      "definitions": "The digit set is obtained from the base-ten representation of the cube and removes repeated digits.",
+      "dependencies": "Mathlib natural digits, finite-set cardinality and natural remainder encode the stated decimal tests.",
+      "hypotheses": "Positive roots, a nonzero cube residue modulo ten and no more than three distinct digits are required.",
+      "nonvacuity": "The root one gives cube one and satisfies all three independent conditions directly.",
+      "quantifiers": "Selection is a predicate of a nonnegative Lean natural that is further required to be positive.",
+      "scope_and_credit": "The predicate uses the membership definition in Martínez’s fixed OEIS entry without adding a digit restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cubes ending in a nonzero digit but with an interior zero are excluded from the maximum claim.",
+      "clause": "bound",
+      "conclusion": "Every candidate cube in that zero-free class is asserted to be no larger than the proposed maximum.",
+      "definitions": "The cube digit set must omit zero entirely, in addition to satisfying the ordinary selection predicate.",
+      "dependencies": "The same decimal digit definition and the usual order on natural cubes give the comparison class and bound.",
+      "hypotheses": "The implication assumes both selection and absence of zero digits for the candidate root.",
+      "nonvacuity": "The root 146796 provides an actual eligible member, while larger selected cubes with zero digits do not qualify.",
+      "quantifiers": "The universal bound is quantified over all natural roots with no finite upper bound.",
+      "scope_and_credit": "The global conjecture is the seventh line of Martínez’s entry. The finite scan does not establish this universal bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate coincides with the bound and is the twenty-sixth selected cube in the verified prefix.",
+      "clause": "attainment",
+      "conclusion": "The target verifies qualification and the exact value, so a proved universal upper bound would be attained.",
+      "definitions": "The candidate is its cube, and its digit set consists exactly of one, three, and six.",
+      "dependencies": "Exact natural cubing and finite digit inspection suffice for attainment at the fixed root.",
+      "hypotheses": "The candidate is positive, the units digit is six, and none of the other positions contains zero.",
+      "nonvacuity": "Direct cubing and decimal inspection verify the proposed member independently of the universal claim.",
+      "quantifiers": "The existence part of the maximum assertion identifies the particular root 146796 explicitly.",
+      "scope_and_credit": "The cube value is the one named by Martínez, also linked to the earlier exceptional-root entry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f28a9da04627c637b1aa08a3732f27e46dab2f4204d702666693419ee2e1f804",
+  "repository": "lean4human/L4H-20270101-015412-5F41-MartinezLargestZeroFreeSparseCube",
+  "reviewer_operation": "site-review-SfUE0YpKdEK6SrCWHJVeYLGHXGE2Y4CQamY8eqgCxUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit covers the general selection rule, the stronger condition excluding zero at all positions, the verified attainment by the specific cube and the unrestricted upper-bound assertion that constitutes the source conjecture.",
+  "source_digest": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
+  "target_id": "proposition"
+}
