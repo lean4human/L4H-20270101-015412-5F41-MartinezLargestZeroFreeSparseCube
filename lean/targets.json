@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b",
-      "source": {
-        "revision": "cb2d95c50fbe9d759b56055934bad9e2b65144d8",
-        "path": "README.md",
-        "sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
-        "authors": [
-          "Gonzalo Martínez"
-        ],
-        "locator": "Gonzalo Martínez, OEIS A385175, revision twenty two, lines five through seven, selection rule and conjectured maximum among terms containing no zero on line seven.",
-        "prior_credit": "Gonzalo Martínez states the maximum conjecture. Hugo Pfoertner highlighted the same exceptional root in A030294. The public Lean formalization and later suffix and separation reductions leave the universal bound open."
-      },
       "reading": {
         "en": {
           "statement": "Select a cube $c=x^3$ of a positive integer $x$ if its usual decimal expansion contains at most three distinct digits and its last digit is nonzero. Zeros elsewhere are allowed.\n\nNow keep only the selected cubes with no zero in any position. Is $146796^3=3163316636166336$ the largest of these cubes? The claim includes that this cube qualifies and that every such cube $c$ satisfies $c\\le3163316636166336$.",
@@ -35,7 +23,43 @@
           "title": "至多三种非零十进制数字的最大立方数",
           "value": "确定准确最大值，核验原文所给立方数并覆盖所有正整数根。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The root must be positive. The construction includes exponent zero. The two finite ranges include their respective upper endpoints.",
+        "correspondence": {
+          "conclusion": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+          "correspondence": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root.",
+          "definitions": "The digit list is converted to a finite set. Remainder modulo ten tests the last digit.",
+          "hypotheses": "Take positive roots and keep at most three distinct decimal digits. The maximum question additionally excludes zero throughout.",
+          "reviewer": "site-review-SfUE0YpKdEK6SrCWHJVeYLGHXGE2Y4CQamY8eqgCxUM",
+          "scope": "Only the exact ranges and conditions visibly stated in the closed Lean proposition are included.",
+          "source_statement": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root."
+        },
+        "dependencies": "Ordinary decimal digits, central selection by a digit count and monotonicity of cubing give the comparison.",
+        "domains": "The roots, exponents, values and bounds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "0708d5c42be1fa5a5d6d2e5db4a2b84ca8dd328012942a16d7b152456ccd50fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f28a9da04627c637b1aa08a3732f27e46dab2f4204d702666693419ee2e1f804"
+        },
+        "nonvacuity": "The displayed cube qualifies, as do the one-digit cubes and the explicit family.",
+        "preparer": "site-publication-cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+        "reviewer": "site-review-SfUE0YpKdEK6SrCWHJVeYLGHXGE2Y4CQamY8eqgCxUM",
+        "source_sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
+        "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b"
+      },
+      "source": {
+        "authors": [
+          "Gonzalo Martínez"
+        ],
+        "locator": "Gonzalo Martínez, OEIS A385175, revision twenty two, lines five through seven, selection rule and conjectured maximum among terms containing no zero on line seven.",
+        "path": "README.md",
+        "prior_credit": "Gonzalo Martínez states the maximum conjecture. Hugo Pfoertner highlighted the same exceptional root in A030294. The public Lean formalization and later suffix and separation reductions leave the universal bound open.",
+        "revision": "cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+        "sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f"
+      },
+      "state": "ready",
+      "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b"
     }
   }
 }
