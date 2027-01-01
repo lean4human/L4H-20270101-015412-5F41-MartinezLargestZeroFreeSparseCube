@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-015412-5F41-MartinezLargestZeroFreeSparseCube",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f6e55fc933170eafdf9611894dff22753da6b82a9935e9f531501301562dc8b",
+      "source": {
+        "revision": "cb2d95c50fbe9d759b56055934bad9e2b65144d8",
+        "path": "README.md",
+        "sha256": "27456b04633a5cb3d71eb4b54f271f0f689ff5fbc2789abffd1fb299a01cae4f",
+        "authors": [
+          "Gonzalo Martínez"
+        ],
+        "locator": "Gonzalo Martínez, OEIS A385175, revision twenty two, lines five through seven, selection rule and conjectured maximum among terms containing no zero on line seven.",
+        "prior_credit": "Gonzalo Martínez states the maximum conjecture. Hugo Pfoertner highlighted the same exceptional root in A030294. The public Lean formalization and later suffix and separation reductions leave the universal bound open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Select a cube $c=x^3$ of a positive integer $x$ if its usual decimal expansion contains at most three distinct digits and its last digit is nonzero. Zeros elsewhere are allowed.\n\nNow keep only the selected cubes with no zero in any position. Is $146796^3=3163316636166336$ the largest of these cubes? The claim includes that this cube qualifies and that every such cube $c$ satisfies $c\\le3163316636166336$.",
+          "title": "Largest cube with at most three distinct nonzero decimal digits",
+          "value": "Determine the exact maximum, including attainment at the displayed cube and the bound over every positive root."
+        },
+        "zh": {
+          "statement": "设 $x$ 为正整数。若立方数 $c=x^3$ 的通常十进制表示至多用到三种不同的数字，且末位非零，就选取 $c$。其他位置允许出现零。\n\n现在只保留每一位都非零的入选立方数。$146796^3=3163316636166336$ 是否为其中的最大值？猜想断言这个立方数符合条件，而且每个符合条件的立方数 $c$ 都满足 $c\\le3163316636166336$。",
+          "title": "至多三种非零十进制数字的最大立方数",
+          "value": "确定准确最大值，核验原文所给立方数并覆盖所有正整数根。"
+        }
+      }
+    }
+  }
 }
